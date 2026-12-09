@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Directorio de software para crear imageboards y textboards.">
+    <title>Directorio de imageboards</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header>
+        <div class="header-top">
+            <h1>Directorio de imageboards</h1>
+            <nav class="header-links" aria-label="Enlaces del proyecto">
+            <a class="header-link" href="update.html">Actualizaciones</a>
+            <a class="header-link" href="down.html">Descargar</a>
+            <a class="header-link" href="https://github.com/0x230797/imageboards" target="_blank"><b>GitHub</b></a>
+            </nav>
+        </div>
+        <p>Explora software para crear imageboards, textboards y otros tablones. Compara sus requisitos, estado y demos para elegir el que mejor se adapte a tu comunidad.</p>
+        </header>
+        <section aria-label="Buscar y filtrar proyectos" class="filters">
+        <label>Buscar
+            <input id="search" type="search" placeholder="Nombre, creador o lenguaje">
+        </label>
+        <label>Tipo
+            <select id="type-filter">
+            <option value="">Todos</option>
+            </select>
+        </label>
+        <label>Lenguaje
+            <select id="language-filter">
+            <option value="">Todos</option>
+            </select>
+        </label>
+        <label>Año de creación
+            <select id="year-filter">
+            <option value="">Todos</option>
+            </select>
+        </label>
+        <label>Estado
+            <select id="status-filter">
+            <option value="">Todos</option>
+            </select>
+        </label>
+        <label>Ordenar por
+            <select id="sort-filter">
+            <option value="name-asc">Nombre (A-Z)</option>
+            <option value="name-desc">Nombre (Z-A)</option>
+            <option value="created-asc">Año (más antiguo primero)</option>
+            <option value="created-desc">Año (más reciente primero)</option>
+            </select>
+        </label>
+        </section>
+        <p id="results-line" aria-live="polite">Cargando proyectos…</p>
+        <section id="project-list" class="project-list" aria-label="Proyectos"></section>
+        <p id="empty-state" hidden>No hay proyectos que coincidan con la búsqueda.</p>
+        <footer>
+            <p>¿Quieres agregar tu proyecto? Escribe un asunto en <a href="">https://github.com/0x230797/imageboards/issues</a>.</p>
+        </footer>
+    </main>
+</body>
+</html>

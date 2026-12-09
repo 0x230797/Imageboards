@@ -1,0 +1,34 @@
+[
+  {
+    "name": "jschan (1.7.3)",
+    "author": "Thomas Lynch",
+    "authorUrl": "https://github.com/fatchan",
+    "url": "https://github.com/fatchan/jschan",
+    "type": "Imageboard",
+    "language": "JavaScript",
+    "created": "2019",
+    "status": "Descontinuado",
+    "lastReviewed": "09/12/2026",
+    "documentationUrl": "https://github.com/fatchan/jschan/blob/master/INSTALLATION.md",
+    "demos": [
+      {
+        "name": "zzzchan",
+        "url": "https://zzzchan.xyz/index.html",
+        "tipo": "Comunidad",
+        "responsable": "zzzchan",
+        "lastChecked": "09/12/2026"
+      },
+      {
+        "name": "averi.foo",
+        "url": "https://averi.foo/index.html",
+        "tipo": "Comunidad",
+        "responsable": "averi.foo",
+        "lastChecked": "09/12/2026"
+      }
+    ],
+    "requirements": "Node.js, MongoDB, Nginx, Graphicsmagick+Imagemagick, Ffmpeg",
+    "thumbnail": "images/thumbs/jschan.png",
+    "screenshot": "images/full/jschan.png",
+    "description": "Imageboard estilo Futaba creado con Node.js y MongoDB, con soporte para varios tableros."
+  }
+]
