@@ -4,11 +4,11 @@ Directorio estático sencillo en español para descubrir software de imageboards
 
 ## Agregar un proyecto
 
-Agrega un objeto a `data/projects.json` con este formato:
-
 ```json
 {
   "name": "Nombre del proyecto",
+  "version": "1.0.0",
+  "downloadFile": "nombre-del-archivo.zip",
   "author": "Nombre o alias de quien lo creó",
   "authorUrl": "https://ejemplo.com/perfil",
   "url": "https://ejemplo.com/proyecto",
@@ -23,7 +23,7 @@ Agrega un objeto a `data/projects.json` con este formato:
     "url": "https://ejemplo.com",
     "tipo": "Desarrollador",
     "responsable": "Nombre del desarrollador",
-    "lastChecked": "AAAA-MM-DD"
+    "lastChecked": "DD/MM/AAAA"
   },
   "demos": [
     {
@@ -31,7 +31,7 @@ Agrega un objeto a `data/projects.json` con este formato:
       "url": "https://ejemplo.com",
       "tipo": "Comunidad",
       "responsable": "Nombre de la comunidad",
-      "lastChecked": "AAAA-MM-DD"
+      "lastChecked": "DD/MM/AAAAA"
     }
   ],
   "requirements": "Por verificar",

@@ -33,6 +33,21 @@ function getStatusClass(status) {
   return "status-unverified";
 }
 
+function getProjectId(name) {
+  return String(name || "proyecto")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "proyecto";
+}
+
+function scrollToProjectHash() {
+  const projectId = window.location.hash.slice(1);
+  const project = projectId ? document.getElementById(projectId) : null;
+  if (project) project.scrollIntoView();
+}
+
 function getDemos(project) {
   const demos = [];
   const developerDemo = project.developerDemo && typeof project.developerDemo === "object"
@@ -110,6 +125,7 @@ function render() {
   const entries = filtered.map((project) => {
     const entry = document.createElement("article");
     entry.className = "project-entry";
+    entry.id = getProjectId(project.name);
 
     if (project.thumbnail && project.screenshot) {
       const previewLink = document.createElement("a");
@@ -148,7 +164,21 @@ function render() {
     const titleGroup = document.createElement("div");
     const title = document.createElement("h2");
     title.className = "project-name";
-    title.textContent = project.name;
+    title.append(document.createTextNode(project.name));
+    const version = typeof project.version === "string" ? project.version.trim() : "";
+    if (version) {
+      title.append(document.createTextNode(" ("));
+      const downloadFile = typeof project.downloadFile === "string" ? project.downloadFile.trim() : "";
+      if (downloadFile) {
+        const versionLink = document.createElement("a");
+        versionLink.href = `down.html#${encodeURIComponent(downloadFile)}`;
+        versionLink.textContent = version;
+        title.append(versionLink);
+      } else {
+        title.append(document.createTextNode(version));
+      }
+      title.append(document.createTextNode(")"));
+    }
     titleGroup.append(title);
 
     const authorLine = document.createElement("p");
@@ -259,6 +289,7 @@ async function loadProjects() {
     addOptions(yearFilter, projects.map((project) => String(project.created || "")).filter(Boolean));
     addOptions(statusFilter, projects.map(getStatus));
     render();
+    requestAnimationFrame(scrollToProjectHash);
   } catch (error) {
     console.error("No se pudo cargar data/projects.json:", error);
     resultsLine.hidden = true;

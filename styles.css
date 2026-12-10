@@ -117,7 +117,6 @@ input {
 
 .archive-size {
   color: #555;
-  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
@@ -171,9 +170,13 @@ input {
   color: #a45b00;
 }
 
+.change-type.delete {
+  color: #a40000;
+}
+
 .project-entry {
   display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
+  grid-template-columns: 215px minmax(0, 1fr);
   gap: 10px;
   align-items: start;
   padding: 10px 0;
@@ -187,7 +190,7 @@ input {
 .project-preview img {
   display: block;
   max-width: 100%;
-  max-height: 155px;
+  max-height: 160px;
   width: auto;
   height: auto;
 }
@@ -326,7 +329,7 @@ footer p {
   }
 
   .archive-row {
-    grid-template-columns: minmax(0, 1fr) 135px 75px;
+    grid-template-columns: minmax(0, 1fr) 200px 200px;
     gap: 7px;
     padding-right: 0;
     padding-left: 0;

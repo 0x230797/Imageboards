@@ -1,34 +1,54 @@
 [
-  {
-    "name": "jschan (1.7.3)",
-    "author": "Thomas Lynch",
-    "authorUrl": "https://github.com/fatchan",
-    "url": "https://github.com/fatchan/jschan",
-    "type": "Imageboard",
-    "language": "JavaScript",
-    "created": "2019",
-    "status": "Descontinuado",
-    "lastReviewed": "09/12/2026",
-    "documentationUrl": "https://github.com/fatchan/jschan/blob/master/INSTALLATION.md",
-    "demos": [
-      {
-        "name": "zzzchan",
-        "url": "https://zzzchan.xyz/index.html",
-        "tipo": "Comunidad",
-        "responsable": "zzzchan",
-        "lastChecked": "09/12/2026"
-      },
-      {
-        "name": "averi.foo",
-        "url": "https://averi.foo/index.html",
-        "tipo": "Comunidad",
-        "responsable": "averi.foo",
-        "lastChecked": "09/12/2026"
-      }
-    ],
-    "requirements": "Node.js, MongoDB, Nginx, Graphicsmagick+Imagemagick, Ffmpeg",
-    "thumbnail": "images/thumbs/jschan.png",
-    "screenshot": "images/full/jschan.png",
-    "description": "Imageboard estilo Futaba creado con Node.js y MongoDB, con soporte para varios tableros."
-  }
+    {
+        "name": "jschan",
+        "version": "1.7.3",
+        "downloadFile": "jschan(1.7.3).zip",
+        "author": "Thomas Lynch",
+        "authorUrl": "https://github.com/fatchan",
+        "url": "https://github.com/fatchan/jschan",
+        "type": "Imageboard",
+        "language": "JavaScript",
+        "created": "2019",
+        "status": "Descontinuado",
+        "lastReviewed": "09/12/2026",
+        "documentationUrl": "https://github.com/fatchan/jschan/blob/master/INSTALLATION.md",
+        "demos": [
+        {
+            "name": "zzzchan",
+            "url": "https://zzzchan.xyz/index.html",
+            "tipo": "Comunidad",
+            "responsable": "zzzchan",
+            "lastChecked": "09/12/2026"
+        },
+        {
+            "name": "averi.foo",
+            "url": "https://averi.foo/index.html",
+            "tipo": "Comunidad",
+            "responsable": "averi.foo",
+            "lastChecked": "09/12/2026"
+        }
+        ],
+        "requirements": "Node.js, MongoDB, Nginx, Graphicsmagick+Imagemagick, Ffmpeg",
+        "thumbnail": "images/thumbs/jschan.webp",
+        "screenshot": "images/full/jschan.webp",
+        "description": "Imageboard estilo Futaba creado con Node.js y MongoDB, con soporte para varios tableros."
+    },
+    {
+        "name": "vichan",
+        "version": "5.1.5",
+        "downloadFile": "vichan(5.1.5).zip",
+        "author": "czaks",
+        "authorUrl": "https://github.com/czaks",
+        "url": "https://github.com/vichan-devel/vichan",
+        "type": "Imageboard",
+        "language": "PHP",
+        "created": "2012",
+        "status": "Descontinuado",
+        "lastReviewed": "10/12/2026",
+        "documentationUrl": "https://github.com/vichan-devel/vichan/wiki",
+        "requirements": "PHP, MySQL, mbstring",
+        "thumbnail": "images/thumbs/vichan.webp",
+        "screenshot": "images/full/vichan.webp",
+        "description": "Esencialmente, una versión mejorada de Tinyboard y probablemente el script para foros de imágenes más utilizado hoy en día. Recomendado para principiantes gracias a su configuración predeterminada sensata y funciones útiles como la integración de Tesseract OCR y DNSBL."
+    }
 ]
