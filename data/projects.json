@@ -1,4 +1,50 @@
-[
+[   
+    {
+        "name": "5chan",
+        "version": "0.13.1",
+        "downloadFile": "5chan(0.13.1).zip",
+        "author": "tomcasaburi",
+        "authorUrl": "https://github.com/tomcasaburi",
+        "url": "https://github.com/bitsocialnet/5chan",
+        "type": "Imageboard",
+        "language": "TypeScript",
+        "created": "2023",
+        "status": "Mantenimiento",
+        "lastReviewed": "11/12/2026",
+        "documentationUrl": "https://github.com/bitsocialnet/5chan/blob/master/README.md",
+        "developerDemo": {
+            "name": "Demo del desarrollador",
+            "url": "https://5chan.app/",
+            "lastChecked": "11/12/2026"
+        },
+        "requirements": "Node.js",
+        "thumbnail": "images/thumbs/5chan.webp",
+        "screenshot": "images/full/5chan.webp",
+        "description": "5chan pretende reemplazar a 4chan para quienes ya lo utilizan. Es un foro de imágenes descentralizado y de código abierto basado en el protocolo Bitsocial."
+    },
+    {
+        "name": "NaveChan",
+        "version": "11122026",
+        "downloadFile": "NaveChan(11122026).zip",
+        "author": "mathkkj",
+        "authorUrl": "https://github.com/mathkkj",
+        "url": "https://github.com/mathkkj/NaveChan",
+        "type": "Textboard",
+        "language": "JS",
+        "created": "2026",
+        "status": "Mantenimiento",
+        "lastReviewed": "11/12/2026",
+        "documentationUrl": "https://github.com/mathkkj/NaveChan/blob/main/README.md",
+        "developerDemo": {
+            "name": "Demo del desarrollador",
+            "url": "https://navechan.netlify.app/",
+            "lastChecked": "11/12/2026"
+        },
+        "requirements": "Sin requisitos",
+        "thumbnail": "images/thumbs/navechan.webp",
+        "screenshot": "images/full/navecha.webp",
+        "description": "NaveChan es un foro anónimo diseñado como un espacio para conversaciones, interacciones e intercambio de ideas. Inspirado en los tablones de imágenes, el proyecto permite a los usuarios publicar mensajes de forma anónima e interactuar mediante respuestas encadenadas."
+    },
     {
         "name": "jschan",
         "version": "1.7.3",
@@ -13,20 +59,16 @@
         "lastReviewed": "09/12/2026",
         "documentationUrl": "https://github.com/fatchan/jschan/blob/master/INSTALLATION.md",
         "demos": [
-        {
-            "name": "zzzchan",
-            "url": "https://zzzchan.xyz/index.html",
-            "tipo": "Comunidad",
-            "responsable": "zzzchan",
-            "lastChecked": "09/12/2026"
-        },
-        {
-            "name": "averi.foo",
-            "url": "https://averi.foo/index.html",
-            "tipo": "Comunidad",
-            "responsable": "averi.foo",
-            "lastChecked": "09/12/2026"
-        }
+            {
+                "name": "zzzchan",
+                "url": "https://zzzchan.xyz/index.html",
+                "lastChecked": "09/12/2026"
+            },
+            {
+                "name": "averi.foo",
+                "url": "https://averi.foo/index.html",
+                "lastChecked": "09/12/2026"
+            }
         ],
         "requirements": "Node.js, MongoDB, Nginx, Graphicsmagick+Imagemagick, Ffmpeg",
         "thumbnail": "images/thumbs/jschan.webp",
@@ -46,6 +88,13 @@
         "status": "Descontinuado",
         "lastReviewed": "10/12/2026",
         "documentationUrl": "https://github.com/vichan-devel/vichan/wiki",
+        "demos": [
+            {
+                "name": "Lainchan",
+                "url": "https://lainchan.org/",
+                "lastChecked": "11/12/2026"
+            }
+        ],
         "requirements": "PHP, MySQL, mbstring",
         "thumbnail": "images/thumbs/vichan.webp",
         "screenshot": "images/full/vichan.webp",

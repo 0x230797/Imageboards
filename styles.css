@@ -1,26 +1,115 @@
-* {
+/* ==========================================================================
+   1. VARIABLES
+   ========================================================================== */
+
+:root {
+  /* Texto y fondos */
+  --color-text: #222;
+  --color-text-muted: #555;
+  --color-text-faint: #666;
+  --color-bg: #fff;
+  --color-bg-alt: #f3f3f3;
+
+  /* Bordes */
+  --color-border: #ddd;
+  --color-border-strong: #bbb;
+
+  /* Colores semanticos */
+  --color-link: #0645ad;
+  --color-success: #237a3b;
+  --color-warning: #a45b00;
+  --color-danger: #a40000;
+
+  /* Tipografia */
+  --font-base: Arial, sans-serif;
+
+  /* Medidas reutilizadas */
+  --date-col: 170px;
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   padding: 10px;
-  color: #222;
-  background: #fff;
-  font: 15px/1.5 Arial, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+  font: 15px/1.5 var(--font-base);
 }
 
-.container {
-  margin: 0 auto;
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-header {
-  margin-bottom: 24px;
+/* Evita que display:grid / display:flex anulen el atributo hidden */
+[hidden] {
+  display: none !important;
 }
 
 h1 {
   margin: 0 0 6px;
   font-size: 28px;
+}
+
+/* Enlaces */
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* Formularios */
+input,
+select {
+  min-height: 25px;
+  padding: 0 5px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  color: inherit;
+  font: inherit;
+}
+
+input {
+  width: min(320px, 80vw);
+}
+
+
+/* ==========================================================================
+   3. LAYOUT
+   ========================================================================== */
+
+.container {
+  margin: 0 auto;
+}
+
+/* Cabecera */
+header {
+  margin-bottom: 24px;
 }
 
 .header-top {
@@ -43,8 +132,25 @@ h1 {
 
 header p,
 footer p {
-  color: #555;
+  color: var(--color-text-muted);
 }
+
+/* Pie */
+footer {
+  margin-top: 24px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border);
+  font-size: 13px;
+}
+
+footer p {
+  margin: 6px 0;
+}
+
+
+/* ==========================================================================
+   4. FILTROS Y RESULTADOS
+   ========================================================================== */
 
 .filters {
   display: flex;
@@ -60,119 +166,27 @@ footer p {
   font-size: 13px;
 }
 
-input,
-select {
-  min-height: 25px;
-  padding: 0 5px;
-  border: 1px solid #bbb;
-  background: #fff;
-  color: inherit;
-  font: inherit;
-}
-
-input {
-  width: min(320px, 80vw);
-}
-
 #results-line {
   margin: 0 0 8px;
-  color: #555;
+  color: var(--color-text-muted);
   font-size: 13px;
 }
 
-.project-list {
-  border-top: 1px solid #ddd;
-}
 
-.updates-list {
-  border-top: 1px solid #ddd;
-}
+/* ==========================================================================
+   5. LISTAS
+   ========================================================================== */
 
+.project-list,
+.updates-list,
 .archive-list {
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--color-border);
 }
 
-.archive-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 170px 110px;
-  gap: 12px;
-  align-items: center;
-  padding: 3px 10px;
-  border-bottom: 1px solid #ddd;
-}
 
-.archive-heading {
-  background: #f3f3f3;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.archive-name {
-  overflow-wrap: anywhere;
-}
-
-.archive-date {
-  color: #555;
-}
-
-.archive-size {
-  color: #555;
-  font-variant-numeric: tabular-nums;
-}
-
-.archive-items {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.update-entry {
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
-  gap: 18px;
-  padding: 14px 0;
-  border-bottom: 1px solid #ddd;
-}
-
-.update-date {
-  color: #555;
-}
-
-.update-entry h2 {
-  margin: 0;
-  font-size: 19px;
-}
-
-.update-changes {
-  margin: 9px 0 0;
-  padding-left: 18px;
-}
-
-.update-changes li + li {
-  margin-top: 7px;
-}
-
-.change-type {
-  display: inline-block;
-  min-width: 88px;
-  font-weight: 700;
-}
-
-.change-type.added {
-  color: #237a3b;
-}
-
-.change-type.improved {
-  color: #0645ad;
-}
-
-.change-type.fixed {
-  color: #a45b00;
-}
-
-.change-type.delete {
-  color: #a40000;
-}
+/* ==========================================================================
+   6. PROYECTOS
+   ========================================================================== */
 
 .project-entry {
   display: grid;
@@ -180,10 +194,12 @@ input {
   gap: 10px;
   align-items: start;
   padding: 10px 0;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--color-border);
 }
 
+/* Vista previa */
 .project-preview {
+  display: grid;
   place-items: center;
 }
 
@@ -196,9 +212,14 @@ input {
 }
 
 .project-preview.preview-missing {
-  color: #777;
+  color: var(--color-text-faint);
   font-size: 13px;
   text-decoration: none;
+}
+
+/* Detalles */
+.project-details {
+  min-width: 0;
 }
 
 .project-heading {
@@ -215,7 +236,7 @@ input {
 
 .project-author {
   margin: 2px 0 0;
-  color: #555;
+  color: var(--color-text-muted);
 }
 
 .project-link {
@@ -223,29 +244,31 @@ input {
   margin-top: 4px;
 }
 
+/* Metadatos y estado */
 .project-metadata {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 22px;
   margin-top: 10px;
   padding: 8px 0;
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
   font-size: 14px;
 }
 
 .status-maintenance {
-  color: #237a3b;
+  color: var(--color-success);
 }
 
 .status-discontinued {
-  color: #b42318;
+  color: var(--color-danger);
 }
 
 .status-unverified {
-  color: #666;
+  color: var(--color-text-faint);
 }
 
+/* Descripcion y recursos */
 .project-description {
   margin: 9px 0 0;
   line-height: 1.5;
@@ -257,7 +280,7 @@ input {
   align-items: flex-start;
   gap: 14px;
   margin-top: 9px;
-  color: #666;
+  color: var(--color-text-faint);
   font-size: 13px;
 }
 
@@ -273,46 +296,163 @@ input {
 }
 
 .demo-item small {
-  color: #666;
+  color: var(--color-text-faint);
 }
 
-a {
-  color: #0645ad;
+
+/* ==========================================================================
+   7. ACTUALIZACIONES
+   ========================================================================== */
+
+.update-entry {
+  display: grid;
+  grid-template-columns: var(--date-col) minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
 }
+
+.update-entry h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.update-date {
+  color: var(--color-text-muted);
+}
+
+.update-changes {
+  margin: 9px 0 0;
+  padding-left: 18px;
+}
+
+.update-changes li + li {
+  margin-top: 7px;
+}
+
+/* Etiquetas de tipo de cambio */
+.change-type {
+  display: inline-block;
+  min-width: 88px;
+  font-weight: 700;
+}
+
+.change-type.added {
+  color: var(--color-success);
+}
+
+.change-type.improved {
+  color: var(--color-link);
+}
+
+.change-type.fixed {
+  color: var(--color-warning);
+}
+
+.change-type.delete {
+  color: var(--color-danger);
+}
+
+
+/* ==========================================================================
+   8. ARCHIVOS
+   ========================================================================== */
+
+.archive-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.archive-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--date-col) 110px;
+  gap: 12px;
+  align-items: center;
+  padding: 3px 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.archive-heading {
+  background: var(--color-bg-alt);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.archive-name {
+  overflow-wrap: anywhere;
+}
+
+.archive-date,
+.archive-size {
+  color: var(--color-text-muted);
+}
+
+.archive-size {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   9. UTILIDADES
+   ========================================================================== */
 
 .error {
-  color: #a00;
+  color: var(--color-danger);
 }
 
-footer {
-  margin-top: 24px;
-  padding-top: 10px;
-  border-top: 1px solid #ddd;
-  font-size: 13px;
-}
 
-footer p {
-  margin: 6px 0;
-}
+/* ==========================================================================
+   10. RESPONSIVE
+   ========================================================================== */
 
 @media (max-width: 600px) {
+  /* Base */
   body {
-    padding: 22px 12px;
+    padding: 16px 12px;
   }
 
   h1 {
     font-size: 24px;
   }
 
+  /* Cabecera */
   .header-top {
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 8px;
   }
 
+  .header-links {
+    margin: 0;
+  }
+
+  /* Filtros (16px evita el zoom automatico de iOS al enfocar un campo) */
+  .filters {
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .filters label {
+    flex: 1 1 140px;
+    min-width: 0;
+  }
+
+  .filters label:first-child {
+    flex-basis: 100%;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 40px;
+    padding: 5px 8px;
+    font-size: 16px;
+  }
+
+  /* Proyectos */
   .project-entry {
-    grid-template-columns: 125px minmax(0, 1fr);
+    grid-template-columns: 110px minmax(0, 1fr);
     gap: 12px;
-    padding-right: 0;
-    padding-left: 0;
   }
 
   .project-preview {
@@ -323,31 +463,54 @@ footer p {
     display: block;
   }
 
-  .update-entry {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-
-  .archive-row {
-    grid-template-columns: minmax(0, 1fr) 200px 200px;
-    gap: 7px;
-    padding-right: 0;
-    padding-left: 0;
-    font-size: 13px;
-  }
-
   .project-link {
     display: inline-block;
     margin-top: 6px;
   }
 
   .project-metadata {
-    gap: 5px 12px;
-    font-size: 12px;
+    gap: 6px 12px;
+    font-size: 13px;
+  }
+
+  /* Actualizaciones */
+  .update-entry {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  /* Archivos */
+  .archive-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    padding: 10px 0;
+    font-size: 13px;
+  }
+
+  .archive-heading {
+    display: none;
+  }
+
+  .archive-name {
+    grid-column: 1 / -1;
+  }
+
+  .archive-date::before,
+  .archive-size::before {
+    color: var(--color-text-faint);
+  }
+
+  .archive-date::before {
+    content: "Fecha: ";
+  }
+
+  .archive-size::before {
+    content: "Tamaño: ";
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  /* Proyectos */
   .project-entry {
     grid-template-columns: 1fr;
   }
@@ -357,6 +520,16 @@ footer p {
   }
 
   .project-preview img {
-    max-height: 180px;
+    max-height: 200px;
+  }
+
+  /* Actualizaciones */
+  .update-changes {
+    padding-left: 20px;
+  }
+
+  .change-type {
+    min-width: 0;
+    margin-right: 4px;
   }
 }

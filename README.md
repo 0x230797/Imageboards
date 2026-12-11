@@ -6,37 +6,33 @@ Directorio estático sencillo en español para descubrir software de imageboards
 
 ```json
 {
-  "name": "Nombre del proyecto",
-  "version": "1.0.0",
-  "downloadFile": "nombre-del-archivo.zip",
-  "author": "Nombre o alias de quien lo creó",
-  "authorUrl": "https://ejemplo.com/perfil",
-  "url": "https://ejemplo.com/proyecto",
-  "type": "Imageboard",
-  "language": "PHP",
-  "created": "2024",
-  "status": "Actividad por verificar",
-  "lastReviewed": "",
-  "documentationUrl": "",
-  "developerDemo": {
-    "name": "Demo del desarrollador",
-    "url": "https://ejemplo.com",
-    "tipo": "Desarrollador",
-    "responsable": "Nombre del desarrollador",
-    "lastChecked": "DD/MM/AAAA"
-  },
-  "demos": [
-    {
-      "name": "Instancia comunitaria",
-      "url": "https://ejemplo.com",
-      "tipo": "Comunidad",
-      "responsable": "Nombre de la comunidad",
-      "lastChecked": "DD/MM/AAAAA"
-    }
-  ],
-  "requirements": "Por verificar",
-  "thumbnail": "images/thumbs/nombre.png",
-  "screenshot": "images/full/nombre.png",
-  "description": "Descripción breve del proyecto."
+    "name": "Nombre del proyecto",
+    "version": "1.0.0",
+    "downloadFile": "nombre-del-archivo.zip",
+    "author": "Nombre o alias de quien lo creó",
+    "authorUrl": "https://ejemplo.com/perfil",
+    "url": "https://ejemplo.com/proyecto",
+    "type": "Imageboard",
+    "language": "PHP",
+    "created": "2024",
+    "status": "Actividad por verificar",
+    "lastReviewed": "DD/MM/AAAA",
+    "documentationUrl": "https://ejemplo.com/documentacion",
+    "developerDemo": {
+        "name": "Demo del desarrollador",
+        "url": "https://ejemplo.com",
+        "lastChecked": "DD/MM/AAAA"
+    },
+    "demos": [
+        {
+            "name": "Instancia comunitaria",
+            "url": "https://ejemplo.com",
+            "lastChecked": "DD/MM/AAAAA"
+        }
+    ],
+    "requirements": "Por verificar",
+    "thumbnail": "images/thumbs/nombre.webp",
+    "screenshot": "images/full/nombre.webp",
+    "description": "Descripción breve del proyecto."
 }
 ```

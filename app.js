@@ -59,8 +59,6 @@ function getDemos(project) {
     demos.push({
       name: developerDemo.name || "Demo del desarrollador",
       url: developerUrl,
-      tipo: developerDemo.tipo || "Desarrollador",
-      responsable: developerDemo.responsable || project.author || "",
       lastChecked: developerDemo.lastChecked || ""
     });
   }
@@ -97,7 +95,7 @@ function render() {
       getStatus(project),
       project.description,
       project.requirements,
-      ...getDemos(project).flatMap((demo) => [demo.name, demo.tipo, demo.responsable])
+      ...getDemos(project).map((demo) => demo.name)
     ].join(" ").toLocaleLowerCase();
 
     return text.includes(query)
@@ -278,7 +276,7 @@ function render() {
 
 async function loadProjects() {
   try {
-    const response = await fetch("./data/projects.json");
+    const response = await fetch("./data/projects.json", { cache: "no-cache" });
     if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("El catálogo debe ser una lista.");
